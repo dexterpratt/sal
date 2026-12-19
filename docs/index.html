@@ -144,6 +144,7 @@ aside h5{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);m
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.top,nav,aside,#tip{display:none}.wrap{display:block}.doc{display:block}.rb{display:block}.inl-more{display:block}}
+@media(max-width:760px){.brand{white-space:normal}.top{position:static}.pills{flex-wrap:wrap}nav{max-height:35vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -162,6 +163,7 @@ aside h5{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mute);m
 <div class="wrap">
 <nav id="nav" aria-label="Contents"></nav>
 <main>
+<div style="padding:12px 0 18px;font-size:14px;line-height:1.8"><strong>Using this draft</strong> · <a href="../sax/sox5.html">Try a worked example</a> · <a href="AGENT-GUIDE.md">Agent guide</a> · <a href="https://github.com/dexterpratt/sal/tree/759035cc8a12c987fe0602cf09382f4316f4ada5/spec">Source Markdown</a><br>This reader preserves the original candidacy draft. Its references to the Symposium branch describe the draft’s history. The current SAL repository hosts this edition.</div>
 <div id="results"></div>
 <section class="doc" data-doc="readme" id="readme"><h1>Scientific Artifact Language (SAL): specification, working draft SAL-0.1</h1>
 <blockquote><p><strong>Draft, not in force.</strong> This folder holds a recast of the specification in progress on the <code>revise-spec</code> branch. The specification in force is <code>symposium_specification.md</code>, version 1.0. The recast restates all of v1.0 except its design principles (§1.2), which are reasoning and not rules. It changes the meaning of v1.0 only where listed under <em>Changes of meaning</em> below.</p></blockquote>
