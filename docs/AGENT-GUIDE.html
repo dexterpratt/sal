@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAL-0.1 · Agent guide</title>
+<style>body{max-width:48rem;margin:3em auto;padding:0 5%;font:17px/1.65 system-ui;color:#142e35;background:#faf9f4;overflow-wrap:anywhere}h1,h2{font:normal 2em Georgia,serif}a{color:#006957}td,th{padding:.5em;text-align:left;border-bottom:1px solid #cedad4}li{margin-bottom:.6em}section{background:white;padding:1em;margin:1em 0}section:target{outline:2px solid #b65524}</style></head><body><nav><a href="./">Search SAL</a> · <a href="../sax/AGENT-GUIDE.html">SAX guide</a> · <a href="AGENT-GUIDE.md">Markdown</a></nav><h1 id="scientific-artifact-language--sal-01">Scientific Artifact Language · SAL-0.1</h1>
+<p>The <a href="https://dexterpratt.github.io/sal/">interactive draft</a> is a reading aid. For exact rules use the pinned Markdown below. This snapshot preserves the candidacy draft's historical references to Symposium.</p>
+<ul>
+<li><a href="https://raw.githubusercontent.com/dexterpratt/sal/759035cc8a12c987fe0602cf09382f4316f4ada5/spec/README.md">Overview</a> explains scope and vocabulary.</li>
+<li><a href="https://raw.githubusercontent.com/dexterpratt/sal/759035cc8a12c987fe0602cf09382f4316f4ada5/spec/core.md">Core</a> defines collections, addresses and evidence. Start with MAN-4, ADDR-2 and REF-2.</li>
+<li><a href="https://raw.githubusercontent.com/dexterpratt/sal/759035cc8a12c987fe0602cf09382f4316f4ada5/spec/types.md">Types</a> defines Arguments, data, analyses and models. Read GRD-3 and ARG-20 before attributing a conclusion to a source.</li>
+<li><a href="https://raw.githubusercontent.com/dexterpratt/sal/759035cc8a12c987fe0602cf09382f4316f4ada5/spec/profiles.md">Profiles</a> describes additional requirements where declared.</li>
+<li><a href="https://raw.githubusercontent.com/dexterpratt/sal/759035cc8a12c987fe0602cf09382f4316f4ada5/spec/practice.md">Practice</a> gives non-normative guidance.</li>
+</ul>
+<p>Try the <a href="https://dexterpratt.github.io/sax/sox5.html">SOX5 evidence exercise</a>. In that case, @ghosh#assay identifies a named passage and @response.verdict cites an Argument's judgment. Explain the difference between finding an address, verifying its bytes and deciding whether it supports a claim.</p>
+<p><a href="https://dexterpratt.github.io/sax/">Return to the exchange</a></p>
+<h2>Five rules for reading an investigation</h2><p>These excerpts are from the frozen SAL-0.1 draft. The full specification supplies the definitions and remaining requirements.</p><section id="MAN-4"><ul>
+<li><strong>MAN-4</strong> · MUST · checkable (Manifest) — The Manifest <strong>designated</strong> for an Artifact is a Manifest whose <code>collection_id</code> equals the Artifact's <code>collection_id</code>. An Artifact with no <code>collection_id</code> has no designated Manifest. Being held in the same container as a Manifest designates nothing. An Artifact's <code>manifest_uri</code>, where present, is a hint to where its Manifest may be found: it may be stale, and a Manifest found there with a different <code>collection_id</code> is not the designated one.
+<ul>
+<li><em>Intent:</em> a copy of an Artifact placed in another collection sits beside a Manifest that does not match, so its names are unresolved there and are not silently given new meanings.</li>
+</ul></li>
+</ul>
+<a href="./#MAN-4">Open MAN-4 in context</a></section><section id="ADDR-2"><ul>
+<li><strong>ADDR-2</strong> · MUST · checkable (Manifest) — An address resolves by the first of these that applies, and by no other. (1) Its first segment is the name of the citing Artifact: it addresses that Artifact. (2) Its first segment is the alias of a Reference in the citing Artifact: it resolves as the Reference says (REF-1 to REF-6, RES-4). (3) Its first segment is a name that the Manifest designated for the citing Artifact (MAN-4) gives to a publisher or to a member. After a lookup by one of these has failed, no other is tried. A Manifest through which an Artifact merely happens to be opened does not resolve its names, and nor does the reader's own folder.</li>
+</ul>
+<a href="./#ADDR-2">Open ADDR-2 in context</a></section><section id="REF-2"><ul>
+<li><strong>REF-2</strong> · MUST · checkable (Artifact) — A Reference conforms to the table above (PROP-5) and has a <code>digest</code>, at least one location, or both. A Reference with a <code>digest</code> is <strong>pinned</strong>; one without is <strong>unpinned</strong>. An unpinned Reference means whatever Artifact is at its location when the address is resolved: for it, the location is the identity.</li>
+</ul>
+<a href="./#REF-2">Open REF-2 in context</a></section><section id="GRD-3"><ul>
+<li><p><strong>GRD-3</strong> · MUST · checkable (target) — A Ground's <code>citation</code> addresses one of two things: content that a Content Object of the cited Artifact declares groundable (<code>core.md</code>, section 7), or another Argument. Another Argument is cited in one of three forms, and the form says what the Ground relies on:</p>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What the Ground relies on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@&lt;argument&gt;.&lt;Claim&gt;</code>, for any Claim of the Argument, the primary one included</td>
+<td><strong>A Claim in context:</strong> that the Argument states this Claim, with this scope, on this basis</td>
+</tr>
+<tr>
+<td><code>@&lt;argument&gt;.verdict</code></td>
+<td><strong>The verdict:</strong> the judgment the Argument's author reached on its primary Claim (ARG-5)</td>
+</tr>
+<tr>
+<td><code>@&lt;argument&gt;</code></td>
+<td><strong>The reasoning:</strong> how the Argument is built</td>
+</tr>
+</tbody>
+</table>
+<p>These are groundable without a Content Object. No other content of an Argument is groundable: a Ground does not cite another Argument's Ground or Assumption. Nothing of an Argument is groundable where its <code>groundable</code> property is false (<code>core.md</code>, CONT-4). A <code>citation</code> does not address a publisher. A citation of an Argument is read by the <code>specification_version</code> of the Artifact that makes the citation (ART-3): in an Artifact whose version is <code>1.0</code>, a citation of another Argument's primary Claim relies on its verdict, and stays as published. Where the version of the citing Artifact is not recognised, the citation is reported as unresolved and neither reading is assigned. An Argument held elsewhere is cited in the same three forms, through the alias of a Reference (<code>core.md</code>, REF-1).</p>
+<ul>
+<li><em>Intent:</em> evidence is what its publisher declared to be evidence. What a Ground takes from another Argument is said by the address, and does not depend on where a Claim sits in the cited Argument.</li>
+</ul></li>
+</ul>
+<a href="./#GRD-3">Open GRD-3 in context</a></section><section id="ARG-20"><ul>
+<li><strong>ARG-20</strong> · MUST · judged — An extracted Argument presents its authors' reasoning throughout. Its <code>verdict</code>, <code>rationale</code> and <code>purpose</code>, and its Claims, Grounds and Assumptions, say what the authors concluded and how they argued for it. What the extractor concludes about the source is published as a separate Argument of the extractor's own, which is not extracted and has no <code>extracted_from</code>. That Argument may cite the extracted one in any of the forms of GRD-3; the verdict of an extracted Argument is its authors' conclusion as the extractor rendered it, not a judgment by the extractor.</li>
+</ul>
+<a href="./#ARG-20">Open ARG-20 in context</a></section></body></html>
